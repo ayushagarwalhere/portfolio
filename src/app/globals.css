@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-pd: var(--font-playfair);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.font-playfair {
+  font-family: var(--font-playfair);
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  .custom-cursor {
+    display: none !important;
+  }
+
+  .cursor-none {
+    cursor: auto;
+  }
+
+  .landing-hero {
+    min-height: 100vh;
+    height: auto;
+    padding-top: 6rem;
+    padding-bottom: 2rem;
+  }
+
+  .landing-title {
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: 100%;
+    padding: 0 1.25rem;
+  }
+
+  .landing-portrait {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    margin-bottom: 1.5rem;
+    transform: scale(1) !important;
+    width: min(260px, 70vw);
+    height: auto;
+  }
+
+  .landing-grid {
+    top: 10%;
+    height: 60%;
+  }
+
+  .projects-header {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .projects-carousel {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .projects-track {
+    padding-left: 32px !important;
+    gap: 20px !important;
+  }
+
+  .project-card {
+    width: 240px !important;
+  }
+
+  .project-card-media {
+    height: 170px !important;
+  }
+
+  .projects-divider {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+  }
+
+  .projects-word {
+    padding-top: 1rem;
+  }
+}
