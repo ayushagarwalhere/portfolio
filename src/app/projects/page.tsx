@@ -3,67 +3,73 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import DotBackground from "@/src/components/dotBackground";
+import { link } from "fs";
 
 const projects = [
   {
     id: 1,
-    title: "Bingo Nights",
+    title: "Procurlify",
     description:
-      "A reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem.",
+      "Procurlify enables businesses, enterprises, and organizations to manage tenders, evaluate bids, and process payments with complete transparency and security.",
     bg: "#f2c4a0",
     accent: "#e8a87c",
     tilt: "-6deg",
     cardBg: "#fdf6ee",
+    link : "https://github.com/ayushagarwalhere/procurlify",
   },
   {
     id: 2,
-    title: "Stationery Co.",
+    title: "EmailAllotmentPortal",
     description:
-      "A reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem.",
+      "Designed and developed a secure and scalable authentication platform for the Computer Centre of NITH to streamline student onboarding and document verification.",
     bg: "#f4a261",
     accent: "#e76f51",
     tilt: "5deg",
     cardBg: "#fff9f0",
+    link : "https://github.com/ayushagarwalhere/emailallotment",
   },
   {
     id: 3,
-    title: "El Trompo",
+    title: "Hult Prize Campus Website",
     description:
-      "A reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem.",
+      "Developed the official Hult Prize Campus Website for Hult Prize, featuring dynamic event pages, team registration, and responsive UI using Next and TailwindCSS, improving student engagement and participation.",
     bg: "#264653",
     accent: "#2a9d8f",
     tilt: "-4deg",
     cardBg: "#f7f3ee",
+    link : "https://hult-prize-iste-nith-ouoncwfoj-ayush-agarwals-projects-7f9608ec.vercel.app/",
   },
   {
     id: 4,
-    title: "Chromatic",
+    title: "Friendly Lens - Photography Portfolio",
     description:
-      "A reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem.",
+      "Built an interactive photography portfolio using Next.js and GSAP, featuring smooth scroll animations, parallax effects, and optimized image loading for a highly engaging user experience.",
     bg: "#e9c46a",
     accent: "#f4a261",
     tilt: "7deg",
     cardBg: "#fffdf5",
+    link : "https://friendly-lens.vercel.app/",
   },
   {
     id: 5,
-    title: "Nova Studio",
+    title: "SFD & BMD Visualiser",
     description:
-      "A reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem.",
-    bg: "#a8dadc",
+      "A modern, self-contained web application for analyzing simply supported beams with point loads and uniformly distributed loads (UDLs). Built entirely with React frontend - no backend required!",
     accent: "#457b9d",
     tilt: "-3deg",
     cardBg: "#f0f8fa",
+    link : "https://github.com/ayushagarwalhere/beam_analysis.fastapi",
   },
   {
     id: 6,
-    title: "Velvet Press",
+    title: "helper.NITH",
     description:
-      "A reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem.",
+      "The platform is designed to help students quickly understand the college ecosystem—covering academics, cultural and technical activities, and study resources",
     bg: "#c77dff",
     accent: "#7b2d8b",
     tilt: "6deg",
     cardBg: "#fdf4ff",
+    link : "https://github.com/ayushagarwalhere/helper-nith",
   },
 ];
 
@@ -191,14 +197,18 @@ export default function ProjectsPage() {
                 </p>
 
                 {/* Arrow button */}
+                 <Link href={project.link} target="_blank" rel="noopener noreferrer">
                 <div className="mt-5 flex cursor-pointer items-center gap-2 font-['DM_Sans',sans-serif] text-xs font-medium uppercase tracking-[0.06em] text-[#1a1410]">
                   View Project
                   <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1a1410] text-sm text-[#f5f0eb]">
                     →
                   </div>
                 </div>
+                </Link>
               </div>
+              
             </div>
+            
           ))}
         </div>
       </div>
