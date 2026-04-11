@@ -4,6 +4,8 @@ import { RollingText } from "./rollingText";
 import Link from "next/link";
 
 const links = ["Home", "Projects", "Achievements", "About"];
+const RESUME_LINK =
+  "https://drive.google.com/file/d/1CzL5WySaT6ejFVQ3YNIsSqnYe4XV4OrE/view?usp=drivesdk";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -40,28 +42,39 @@ export default function Navbar() {
             </span>
           </a>
 
-          {/* Burger */}
-          <button
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-            className="flex flex-col justify-center gap-1.25 w-8 h-8 bg-transparent border-none cursor-pointer p-0"
-          >
-            <span
-              className={`block h-px bg-white origin-center transition-all duration-300 ${
-                open ? "w-5.5 translate-y-1.5 rotate-45" : "w-6"
-              }`}
-            />
-            <span
-              className={`block h-px bg-white transition-all duration-200 ${
-                open ? "opacity-0 scale-x-0 w-4" : "opacity-100 w-4"
-              }`}
-            />
-            <span
-              className={`block h-px bg-white origin-center transition-all duration-300 ${
-                open ? "w-5.5 translate-y-1.5 -rotate-45" : "w-5"
-              }`}
-            />
-          </button>
+          <div className="flex items-center gap-5">
+
+            {/* Burger */}
+            <button
+              onClick={() => setOpen((v) => !v)}
+              aria-label="Toggle menu"
+              className="flex flex-col justify-center gap-1.25 w-8 h-8 bg-transparent border-none cursor-pointer p-0"
+            >
+              <span
+                className={`block h-px bg-white origin-center transition-all duration-300 ${
+                  open ? "w-5.5 translate-y-1.5 rotate-45" : "w-6"
+                }`}
+              />
+              <span
+                className={`block h-px bg-white transition-all duration-200 ${
+                  open ? "opacity-0 scale-x-0 w-4" : "opacity-100 w-4"
+                }`}
+              />
+              <span
+                className={`block h-px bg-white origin-center transition-all duration-300 ${
+                  open ? "w-5.5 translate-y-1.5 -rotate-45" : "w-5"
+                }`}
+              />
+            </button>
+            <Link
+              href={RESUME_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-white text-xs tracking-widest uppercase transition-colors duration-200"
+            >
+              Resume
+            </Link>
+          </div>
         </div>
       </nav>
 

@@ -6,9 +6,9 @@ import Link from "next/link";
 const achievements = [
   {
     id: "01",
-    tag: "Hackathon",
-    title: "First Place — Internal Dev Sprint",
-    desc: "Led a 3-person team to build and ship a full-stack solution in 24 hours. Judged on innovation, execution, and code quality.",
+    tag: "Cybersecurity",
+    title: "First Place — Capture The Flag",
+    desc: "Secured first place in a competitive Capture The Flag event by solving cryptography, web exploitation, and reverse-engineering challenges under strict time constraints.",
     year: "2024",
     badge: "Gold",
     badgeType: "gold",
@@ -25,8 +25,8 @@ const achievements = [
   {
     id: "03",
     tag: "Academic",
-    title: "Dean's List — Two Consecutive Semesters",
-    desc: "Recognised for academic excellence in Computer Science. Maintained distinction-level performance while leading extracurricular projects.",
+    title: "Top 5% in Class — NIT Hamirpur",
+    desc: "Ranked among the top 5% of the Computer Science batch at NIT Hamirpur with a CGPA of 8.8, reflecting strong and consistent academic performance across core technical coursework.",
     year: "2023",
     badge: "Honour",
     badgeType: "silver",
@@ -43,11 +43,12 @@ const achievements = [
   {
     id: "05",
     tag: "Project",
-    title: "Shipped — First Production App",
-    desc: "Designed, built and deployed a full-stack web application used by 500+ active users. Zero downtime since launch.",
+    title: "Shipped — Production Website",
+    desc: "Deployed the technical fest registration website, PRODYOGIKI'26, on college servers using Docker for reliable releases and stable event-time operations.",
     year: "2023",
     badge: "Live",
-    badgeType: "default",
+    badgeType: "live",
+    link: "https://prody.nith.ac.in",
   },
 ];
 
@@ -80,7 +81,7 @@ export default function AchievementsPage() {
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
 
     itemRefs.current.forEach((ref) => {
@@ -185,6 +186,7 @@ export default function AchievementsPage() {
           font-weight: 300;
           line-height: 1;
           color: #111;
+          -webkit-text-stroke: 1px #fff;
           position: absolute;
           right: -0.5rem;
           top: -1rem;
@@ -271,7 +273,7 @@ export default function AchievementsPage() {
         .ach-item-tag {
           font-size: 0.58rem;
           letter-spacing: 0.25em;
-          color: #2e2e2e;
+          color: #2f2f2f;
           text-transform: uppercase;
         }
 
@@ -327,11 +329,32 @@ export default function AchievementsPage() {
           text-transform: uppercase;
           padding: 0.25rem 0.6rem;
           border: 1px solid #161616;
-          color: #2a2a2a;
+          color: #00000;
+          display: inline-block;
         }
 
         .ach-badge-gold   { border-color: #2a2418; color: #4a3d20; }
         .ach-badge-silver { border-color: #1a1a1e; color: #2e2e38; }
+
+        .ach-badge-link {
+          text-decoration: none;
+          transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+        }
+
+        @keyframes ach-livePulse {
+          0%   { box-shadow: 0 0 0 0 rgba(122, 209, 122, 0.35); }
+          100% { box-shadow: 0 0 0 9px rgba(122, 209, 122, 0); }
+        }
+
+        .ach-badge-live {
+          border-color: #3f5f3f;
+          color: #7ad17a;
+        }
+
+        .ach-badge-link.ach-badge-live:hover {
+          transform: translateY(-1px);
+          animation: ach-livePulse 1s ease infinite;
+        }
 
         .ach-stats {
           display: grid;
@@ -378,14 +401,14 @@ export default function AchievementsPage() {
 
         .ach-footer-copy {
           font-size: 0.6rem;
-          color: #1e1e1e;
+          color: #ffffff;
           letter-spacing: 0.15em;
         }
 
         .ach-back-link {
           font-size: 0.6rem;
           letter-spacing: 0.2em;
-          color: #2a2a2a;
+          color: #ffffff;
           text-transform: uppercase;
           text-decoration: none;
           display: flex;
@@ -412,7 +435,9 @@ export default function AchievementsPage() {
         <div className="ach-page">
           {/* Top bar */}
           <div className="ach-top-bar">
-            <Link href="/" className="ach-logo">AA</Link>
+            <Link href="/" className="ach-logo">
+              AA
+            </Link>
             <span className="ach-nav-tag">Achievements</span>
           </div>
 
@@ -422,7 +447,9 @@ export default function AchievementsPage() {
             <div className="ach-header-inner">
               <span className="ach-big-star">★</span>
               <h1 className="ach-page-title">
-                Things I&apos;ve<br /><em>earned.</em>
+                Things I&apos;ve
+                <br />
+                <em>earned.</em>
               </h1>
             </div>
             <p className="ach-subtitle">A record of work that left a mark.</p>
@@ -437,7 +464,9 @@ export default function AchievementsPage() {
                 key={a.id}
                 className="ach-item"
                 data-index={i}
-                ref={(el) => { itemRefs.current[i] = el; }}
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
               >
                 <span className="ach-item-num">{a.id}</span>
 
@@ -448,16 +477,31 @@ export default function AchievementsPage() {
                   <div className="ach-bar-wrap">
                     <div
                       className="ach-bar"
-                      ref={(el) => { barRefs.current[i] = el; }}
+                      ref={(el) => {
+                        barRefs.current[i] = el;
+                      }}
                     />
                   </div>
                 </div>
 
                 <div className="ach-item-meta">
                   <span className="ach-meta-year">{a.year}</span>
-                  <span className={`ach-badge${a.badgeType !== "default" ? ` ach-badge-${a.badgeType}` : ""}`}>
-                    {a.badge}
-                  </span>
+                  {a.link ? (
+                    <Link
+                      href={a.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`ach-badge ach-badge-link${a.badgeType !== "default" ? ` ach-badge-${a.badgeType}` : ""}`}
+                    >
+                      {a.badge}
+                    </Link>
+                  ) : (
+                    <span
+                      className={`ach-badge${a.badgeType !== "default" ? ` ach-badge-${a.badgeType}` : ""}`}
+                    >
+                      {a.badge}
+                    </span>
+                  )}
                 </div>
               </div>
             ))}
@@ -476,7 +520,9 @@ export default function AchievementsPage() {
           {/* Footer */}
           <div className="ach-footer">
             <span className="ach-footer-copy">© 2026 Ayush Agarwal</span>
-            <Link href="/about" className="ach-back-link">← About</Link>
+            <Link href="/about" className="ach-back-link">
+              ← About
+            </Link>
           </div>
         </div>
       </div>

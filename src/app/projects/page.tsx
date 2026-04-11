@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import DotBackground from "@/src/components/dotBackground";
-import { link } from "fs";
 
 const projects = [
   {
@@ -15,7 +15,8 @@ const projects = [
     accent: "#e8a87c",
     tilt: "-6deg",
     cardBg: "#fdf6ee",
-    link : "https://github.com/ayushagarwalhere/procurlify",
+    link: "https://github.com/ayushagarwalhere/procurlify",
+    image: "/project-images/procurlify.png",
   },
   {
     id: 2,
@@ -26,7 +27,8 @@ const projects = [
     accent: "#e76f51",
     tilt: "5deg",
     cardBg: "#fff9f0",
-    link : "https://github.com/ayushagarwalhere/emailallotment",
+    link: "https://github.com/ayushagarwalhere/emailallotment",
+    image: "/project-images/emailallotment.png",
   },
   {
     id: 3,
@@ -37,18 +39,20 @@ const projects = [
     accent: "#2a9d8f",
     tilt: "-4deg",
     cardBg: "#f7f3ee",
-    link : "https://hult-prize-iste-nith-ouoncwfoj-ayush-agarwals-projects-7f9608ec.vercel.app/",
+    link: "https://hult-prize-iste-nith-ouoncwfoj-ayush-agarwals-projects-7f9608ec.vercel.app/",
+    image: "/project-images/hult.png",
   },
   {
     id: 4,
-    title: "Friendly Lens - Photography Portfolio",
+    title: "Abhedya 5.0 Online Cryptic Hunt",
     description:
-      "Built an interactive photography portfolio using Next.js and GSAP, featuring smooth scroll animations, parallax effects, and optimized image loading for a highly engaging user experience.",
+      "Abhedya 5.0 is a full-stack online cryptic hunt platform built for high-concurrency events, with real-time challenge validation, dynamic scoring, and live leaderboard updates. Its architecture is optimized for low-latency gameplay and stable performance, supporting 500+ simultaneous participants during active competition windows.",
     bg: "#e9c46a",
     accent: "#f4a261",
     tilt: "7deg",
     cardBg: "#fffdf5",
-    link : "https://friendly-lens.vercel.app/",
+    link: "https://github.com/ayushagarwalhere/abhedya_2026",
+    image: "/project-images/abhedya.png",
   },
   {
     id: 5,
@@ -58,59 +62,31 @@ const projects = [
     accent: "#457b9d",
     tilt: "-3deg",
     cardBg: "#f0f8fa",
-    link : "https://github.com/ayushagarwalhere/beam_analysis.fastapi",
+    link: "https://github.com/ayushagarwalhere/beam_analysis.fastapi",
+    image: "/project-images/sfd-bmd.png",
   },
   {
     id: 6,
-    title: "helper.NITH",
+    title: "PRODYOGIKI'26",
     description:
-      "The platform is designed to help students quickly understand the college ecosystem—covering academics, cultural and technical activities, and study resources",
+      "PRODYOGIKI'26 is a full-featured technical fest platform that combines immersive frontend experiences with a robust backend for event operations. It includes scalable registration flows, team creation, invite-code based joining, and secure team code workflows, while reliably handling 2K+ users. The system is containerized with Docker for dependable deployment, high availability, and efficient server resource usage.",
     bg: "#c77dff",
     accent: "#7b2d8b",
     tilt: "6deg",
     cardBg: "#fdf4ff",
-    link : "https://github.com/ayushagarwalhere/helper-nith",
+    link: "https://prody.nith.ac.in",
+    image: "/project-images/prodyogiki.png",
   },
 ];
 
-// Duplicate for seamless infinite loop
-const allProjects = [...projects, ...projects, ...projects];
+const RESUME_LINK =
+  "https://drive.google.com/file/d/1CzL5WySaT6ejFVQ3YNIsSqnYe4XV4OrE/view?usp=drivesdk";
 
 export default function ProjectsPage() {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const animRef = useRef<number | null>(null);
-  const posRef = useRef(0);
-  const pausedRef = useRef(false);
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+  const [activeImage, setActiveImage] = useState<number | null>(null);
   const [hoveredProjectChar, setHoveredProjectChar] = useState<number | null>(
     null,
   );
-
-  const CARD_WIDTH = 320;
-  const GAP = 40;
-  const STEP = 1;
-  const TOTAL_ORIGINAL = projects.length * (CARD_WIDTH + GAP);
-
-  useEffect(() => {
-    const animate = () => {
-      if (!pausedRef.current) {
-        posRef.current -= STEP;
-        if (Math.abs(posRef.current) >= TOTAL_ORIGINAL) {
-          posRef.current = 0;
-        }
-        if (trackRef.current) {
-          trackRef.current.style.transform = `translateX(${posRef.current}px)`;
-        }
-      }
-      animRef.current = requestAnimationFrame(animate);
-    };
-    animRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (animRef.current) {
-        cancelAnimationFrame(animRef.current);
-      }
-    };
-  }, []);
 
   return (
     <div
@@ -130,65 +106,59 @@ export default function ProjectsPage() {
           </span>
         </div>
 
-        <Link href="/" className="flex items-center gap-2">
-          <span className="rotate-270"></span>
-          <h1 className="relative z-10 text-gray-200 mx-12 mt-2 text-sm font-bold tracking-tight">
-            ⬅ &nbsp; &nbsp; Back to home
-          </h1>
-        </Link>
+        <div className="flex items-center gap-4 sm:gap-8">
+          <Link
+            href={RESUME_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-200 mt-2 text-sm font-bold tracking-tight transition-colors duration-200 hover:text-white"
+          >
+            Resume
+          </Link>
+
+          <Link href="/" className="flex items-center gap-2">
+            <span className="rotate-270"></span>
+            <h1 className="relative z-10 text-gray-200 mt-2 text-sm font-bold tracking-tight">
+              ⬅ &nbsp; &nbsp; Back to home
+            </h1>
+          </Link>
+        </div>
       </header>
 
-      {/* Carousel */}
-      <div
-        className="projects-carousel relative z-10 overflow-visible pt-13 pb-8"
-        onMouseEnter={() => (pausedRef.current = true)}
-        onMouseLeave={() => (pausedRef.current = false)}
-      >
-        {/* Left/Right fade edges */}
-        <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 w-30 bg-linear-to-r from-[#1d1916] to-transparent" />
-        <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-20 w-30 bg-linear-to-l from-[#1d1916] to-transparent" />
-
-        <div
-          ref={trackRef}
-          className="projects-track flex will-change-transform"
-          style={{ gap: `${GAP}px`, paddingLeft: 80 }}
-        >
-          {allProjects.map((project, idx) => (
+      {/* Projects grid */}
+      <div className="projects-grid relative z-10 px-6 pb-10 pt-8 sm:px-12">
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project) => (
             <div
-              key={`${project.id}-${idx}`}
-              className="project-card relative w-85 shrink-0 cursor-pointer origin-bottom transition-all duration-300 ease-in-out"
-              onMouseEnter={() => setHoveredCard(idx)}
-              onMouseLeave={() => setHoveredCard(null)}
-              style={{
-                transform:
-                  hoveredCard === idx
-                    ? `rotate(0deg) scale(1.07) translateY(-12px)`
-                    : `rotate(${project.tilt})`,
-                boxShadow:
-                  hoveredCard === idx ? "0 40px 80px rgba(0,0,0,0.22)" : "none",
-                zIndex: hoveredCard === idx ? 10 : "auto",
-              }}
+              key={project.id}
+              className="project-card group relative overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.2)] transition-transform duration-300 ease-in-out hover:-translate-y-1"
+              style={{ background: project.cardBg }}
             >
-              {/* Image area */}
-              <div
-                className="project-card-media relative flex h-50 w-full items-center justify-center overflow-hidden rounded-t-2xl"
-                style={{
-                  background: project.bg,
-                }}
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveImage((prev) =>
+                    prev === project.id ? null : project.id,
+                  )
+                }
+                className="project-card-media relative block h-56 w-full overflow-hidden"
+                aria-label={`Highlight image for ${project.title}`}
               >
-                {/* Decorative shapes */}
-                <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-black/15" />
-                <div className="absolute bottom-5 left-5 h-20 w-20 rounded-full bg-white/8" />
-                <div className="absolute -bottom-10 -left-10 h-30 w-30 rounded-full bg-white/10" />
-              </div>
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                  className={`object-cover object-center transition-all duration-300 ${
+                    activeImage === project.id
+                      ? "md:grayscale-0 md:brightness-110"
+                      : "md:grayscale md:brightness-75 md:group-hover:grayscale-0 md:group-hover:brightness-105"
+                  }`}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-transparent md:bg-black/30 md:group-hover:bg-black/10" />
+              </button>
 
-              {/* Card body */}
-              <div
-                className="relative rounded-b-2xl p-6 pb-3 shadow-[0_20px_60px_rgba(0,0,0,0.12)]"
-                style={{
-                  background: project.cardBg,
-                }}
-              >
+              <div className="relative p-6 pb-4">
                 <div className="mb-2 font-['Playfair_Display',serif] text-xl font-bold text-[#1a1410]">
                   {project.title}
                 </div>
@@ -196,19 +166,20 @@ export default function ProjectsPage() {
                   {project.description}
                 </p>
 
-                {/* Arrow button */}
-                 <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                <div className="mt-5 flex cursor-pointer items-center gap-2 font-['DM_Sans',sans-serif] text-xs font-medium uppercase tracking-[0.06em] text-[#1a1410]">
-                  View Project
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1a1410] text-sm text-[#f5f0eb]">
-                    →
+                <Link
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="mt-5 flex cursor-pointer items-center gap-2 font-['DM_Sans',sans-serif] text-xs font-medium uppercase tracking-[0.06em] text-[#1a1410]">
+                    View Project
+                    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1a1410] text-sm text-[#f5f0eb]">
+                      →
+                    </div>
                   </div>
-                </div>
                 </Link>
               </div>
-              
             </div>
-            
           ))}
         </div>
       </div>

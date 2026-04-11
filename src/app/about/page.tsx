@@ -186,7 +186,7 @@ export default function AboutPage() {
             data-reveal
             className="flex justify-between items-center pt-6 border-t border-[#131313]"
           >
-            <span className="font-dmmono text-[0.58rem] tracking-[0.15em] text-[#242424]">
+            <span className="font-dmmono text-[0.58rem] tracking-[0.15em] text-[#bdb0b0]">
               © 2026 Ayush Agarwal
             </span>
             <Link href="/home" className="ach-back-link">← Home</Link>
