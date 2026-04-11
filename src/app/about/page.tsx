@@ -111,7 +111,7 @@ export default function AboutPage() {
 
             {/* Name */}
             <div data-reveal className="overflow-hidden mb-1">
-              <h1 className="font-cormorant font-light text-[clamp(3.5rem,9vw,6rem)] leading-[1.0] text-[#f0ece3] tracking-[-0.01em]">
+              <h1 className="font-cormorant font-light text-[clamp(3.5rem,9vw,6rem)] leading-none text-[#f0ece3] tracking-[-0.01em]">
                 Ayush{" "}
                 <em className="font-cormorant italic font-light text-[#777]">Agarwal</em>
               </h1>
@@ -141,7 +141,7 @@ export default function AboutPage() {
 
               {/* Status */}
               <div className="flex items-center gap-2 mt-6">
-                <span className="animate-pulse-dot inline-block w-[6px] h-[6px] rounded-full bg-[#3d7a5a]" />
+                <span className="animate-pulse-dot inline-block w-1.5 h-1.5 rounded-full bg-[#3d7a5a]" />
                 <span className="font-dmmono text-[0.6rem] tracking-[0.22em] text-[#3d5a4a] uppercase">
                   Open to opportunities
                 </span>

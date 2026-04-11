@@ -23,7 +23,7 @@ const page = () => {
           <img
             src="/images/img1.png"
             alt="image_of_mine"
-            className="landing-portrait absolute left-10 top-50 sm:top-75 scale-110 sm:scale-125 md:scale-150 grayscale"
+            className="landing-portrait absolute left-10 top-[26rem] sm:top-[32rem] md:top-80 scale-110 sm:scale-125 md:scale-180 grayscale"
           />
 
           <h1 className="landing-title text-6xl absolute top-20 font-playfair text-gray-200 mix-blend-difference">
