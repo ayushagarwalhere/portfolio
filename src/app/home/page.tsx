@@ -179,12 +179,16 @@ function SkillCard({ skill }: { skill: Skill }) {
   return (
     <div
       className="w-28 h-28 flex flex-col items-center justify-center gap-4 border border-neutral-800
-     rounded-lg hover:border-neutral-600 hover:bg-neutral-900 transition-all duration-200"
+     rounded-lg sm:hover:border-neutral-600 sm:hover:bg-neutral-900 transition-all duration-200
+     md:border-neutral-800 md:hover:border-neutral-600 md:hover:bg-neutral-900
+     border-neutral-600 bg-neutral-900"
     >
       <img
         src={skill.icon}
         alt={skill.name}
-        className=" w-14 h-14 grayscale brightness-50 hover:grayscale-0 hover:brightness-100 transition"
+        className="w-14 h-14 grayscale brightness-50 sm:hover:grayscale-0 sm:hover:brightness-100 transition
+        md:grayscale md:brightness-50 md:hover:grayscale-0 md:hover:brightness-100
+        grayscale-0 brightness-100"
       />
       <span className="text-xs uppercase tracking-widest text-neutral-400 text-center">
         {skill.name}
