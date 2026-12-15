@@ -5,10 +5,11 @@ export default function MagneticGrid() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouseRef = useRef({ x: -9999, y: -9999 });
   const animRef = useRef<number | null>(null);
+  const visibleRef = useRef(true);
 
   const GAP = 40;
   const MIN_SIZE = 2;
-  const MAX_SIZE = 50;
+  const MAX_SIZE = 22;
   const LIFT_AMOUNT = 3;
 
   const draw = useCallback(() => {
@@ -19,7 +20,7 @@ export default function MagneticGrid() {
     const W = canvas.width;
     const H = canvas.height;
 
-    ctx.fillStyle = "#000";
+    ctx.fillStyle = "#0a0a09";
     ctx.fillRect(0, 0, W, H);
 
     const { x: mx, y: my } = mouseRef.current;
@@ -28,8 +29,8 @@ export default function MagneticGrid() {
 
     if (cursorActive) {
       const glow = ctx.createRadialGradient(mx, my, 0, mx, my, 160);
-      glow.addColorStop(0, "rgba(255,255,255,0.1)");
-      glow.addColorStop(0.1, "rgba(255,255,255,0.05)");
+      glow.addColorStop(0, "rgba(255,95,21,0.10)");
+      glow.addColorStop(0.1, "rgba(255,95,21,0.04)");
       glow.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
@@ -64,14 +65,14 @@ export default function MagneticGrid() {
         const liftY = localT * LIFT_AMOUNT;
 
         ctx.save();
-        ctx.fillStyle = "#fff";
+        ctx.fillStyle = `rgba(237,233,224,${0.1 + 0.55 * localT})`;
         // Draw a perfectly square rect — size x size always
         ctx.fillRect(cx - half, cy - half - liftY, size, size);
         ctx.restore();
       }
     }
 
-    animRef.current = requestAnimationFrame(draw);
+    if (visibleRef.current) animRef.current = requestAnimationFrame(draw);
   }, []);
 
   useEffect(() => {
@@ -90,10 +91,16 @@ export default function MagneticGrid() {
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
-    animRef.current = requestAnimationFrame(draw);
+    const io = new IntersectionObserver(([e]) => {
+      visibleRef.current = e.isIntersecting;
+      if (e.isIntersecting) animRef.current = requestAnimationFrame(draw);
+      else if (animRef.current) cancelAnimationFrame(animRef.current);
+    });
+    io.observe(canvas);
 
     return () => {
       ro.disconnect();
+      io.disconnect();
       if (animRef.current) cancelAnimationFrame(animRef.current);
     };
   }, [draw]);
@@ -115,7 +122,8 @@ export default function MagneticGrid() {
       ref={canvasRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="block h-full w-full cursor-none"
+      aria-hidden
+      className="block h-full w-full"
     />
   );
 }

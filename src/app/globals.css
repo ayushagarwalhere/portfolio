@@ -1,109 +1,190 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0a09;
+  --bg-2: #111110;
+  --ink: #ede9e0;
+  --muted: #8a857b;
+  --dim: #4a4740;
+  --line: #22211e;
+  --orange: #ff5f15;
+  --cream: #ffffcd;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+  --t-fast: 0.25s;
+  --t-mid: 0.6s;
+  --t-slow: 1.1s;
+
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-line: var(--line);
+  --color-orange: var(--orange);
+  --color-cream: var(--cream);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-pd: var(--font-playfair);
+  --font-display: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
-.font-playfair {
-  font-family: var(--font-playfair);
+::selection {
+  background: var(--orange);
+  color: var(--bg);
 }
 
-@media (max-width: 768px) {
-  html,
-  body {
-    overflow-x: hidden;
-    max-width: 100vw;
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.label {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* film grain over everything, static so it never costs a frame */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* masked line reveal: JS adds .is-in; without JS or with reduced motion the text is simply there */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  /* room for descenders inside the mask, without changing line rhythm */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.js .reveal-line > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform var(--t-slow) var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+.js .is-in .reveal-line > span,
+.js .reveal-line.is-in > span {
+  transform: none;
+}
+
+.fade {
+  transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+.js [data-reveal]:not(.is-in) .fade,
+.js .fade[data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* link underline that draws in */
+.u-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--t-mid) var(--ease-out), color var(--t-fast);
+}
+.u-link:hover,
+.u-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
 
+@media (pointer: fine) {
+  .has-cursor,
+  .has-cursor a,
+  .has-cursor button {
+    cursor: none;
+  }
+}
+@media (pointer: coarse) {
   .custom-cursor {
     display: none !important;
   }
+}
 
-  .cursor-none {
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .js .reveal-line > span,
+  .js [data-reveal] .fade,
+  .js .fade[data-reveal] {
+    transform: none;
+    opacity: 1;
+  }
+  .custom-cursor {
+    display: none !important;
+  }
+  .has-cursor,
+  .has-cursor a,
+  .has-cursor button {
     cursor: auto;
-  }
-
-  .landing-hero {
-    min-height: 100vh;
-    height: auto;
-    padding-top: 6rem;
-    padding-bottom: 2rem;
-  }
-
-  .landing-title {
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    width: 100%;
-    padding: 0 1.25rem;
-  }
-
-  .landing-portrait {
-    position: relative;
-    left: auto !important;
-    top: auto !important;
-    margin-bottom: 1.5rem;
-    transform: scale(1) !important;
-    width: min(260px, 70vw);
-    height: auto;
-  }
-
-  .landing-grid {
-    top: 10%;
-    height: 60%;
-  }
-
-  .projects-header {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-
-  .projects-carousel {
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
-  }
-
-  .projects-track {
-    padding-left: 32px !important;
-    gap: 20px !important;
-  }
-
-  .project-card {
-    width: 240px !important;
-  }
-
-  .project-card-media {
-    height: 170px !important;
-  }
-
-  .projects-divider {
-    margin-left: 1.5rem;
-    margin-right: 1.5rem;
-  }
-
-  .projects-word {
-    padding-top: 1rem;
   }
 }
