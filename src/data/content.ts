@@ -86,7 +86,7 @@ export const archive: ArchiveItem[] = [
     tag: "Cryptic hunt · 500+ live",
     description:
       "Go backend (Gin, PostgreSQL, GORM, Redis) with a handler-service-repository design, OTP recovery and live leaderboards for 500+ concurrent players.",
-    link: "https://github.com/ayushagarwalhere/abhedya_2026",
+    link: "https://github.com/ayushagarwalhere/Abhedya",
     image: "/project-images/abhedya.png",
   },
   {
@@ -118,7 +118,7 @@ export const archive: ArchiveItem[] = [
     tag: "Beam analysis · React",
     description:
       "Shear-force and bending-moment diagrams for simply supported beams with point loads and UDLs, all in the browser.",
-    link: "https://github.com/ayushagarwalhere/beam_analysis.fastapi",
+    link: "https://github.com/ayushagarwalhere/beam_anaysis.fastapi",
     image: "/project-images/sfd-bmd.png",
   },
 ];

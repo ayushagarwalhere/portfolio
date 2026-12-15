@@ -173,11 +173,12 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  /* !important: must beat the higher-specificity :not(.is-in) hiding rules */
   .js .reveal-line > span,
   .js [data-reveal] .fade,
   .js .fade[data-reveal] {
-    transform: none;
-    opacity: 1;
+    transform: none !important;
+    opacity: 1 !important;
   }
   .custom-cursor {
     display: none !important;

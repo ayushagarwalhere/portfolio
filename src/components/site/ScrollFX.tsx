@@ -72,7 +72,7 @@ export default function ScrollFX() {
         rotate: 6,
         stagger: 0.04,
         ease: "none",
-        scrollTrigger: { trigger: "[data-bigword]", start: "top bottom", end: "bottom 85%", scrub: 0.6 },
+        scrollTrigger: { trigger: "[data-bigword]", start: "top bottom", end: "max", scrub: 0.6 },
       });
 
       return () => {
