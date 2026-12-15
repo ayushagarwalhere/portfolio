@@ -41,13 +41,13 @@ export default function Hero() {
           <span aria-hidden className="reveal-line text-right text-[clamp(4.6rem,19vw,19rem)] italic text-orange">
             <span style={d(0.18)}>Agarwal</span>
           </span>
-          {/* portrait sits behind the name, between its two lines */}
+          {/* portrait fills the gap right of "Ayush"; only its cut-off bottom hides behind "Agarwal" */}
           <img
             src="/images/img1.png"
             alt=""
             width={186}
             height={342}
-            className="fade absolute bottom-[6%] left-[46%] -z-10 h-[78%] w-auto -translate-x-1/2 grayscale contrast-125 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_96%)] max-sm:left-[64%] max-sm:h-[95%]"
+            className="fade absolute bottom-[22%] left-[74%] -z-10 h-[88%] w-auto -translate-x-1/2 grayscale contrast-110 brightness-105 [mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)] max-sm:left-[78%] max-sm:h-[130%] max-sm:bottom-[26%]"
             style={d(0.45)}
           />
         </h1>
