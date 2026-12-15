@@ -15,8 +15,8 @@ export default function Wins() {
           </h2>
           <dl className="fade mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6">
             {[
-              ["05", "Achievements"],
-              ["8.8", "CGPA"],
+              [String(achievements.length).padStart(2, "0"), "Highlights"],
+              ["8.56", "CGPA"],
               ["∞", "Still building"],
             ].map(([n, l]) => (
               <div key={l}>
@@ -31,7 +31,7 @@ export default function Wins() {
           {achievements.map((a) => {
             const body = (
               <>
-                <span className="label pt-1">{a.year}</span>
+                <span className="label pt-1">{a.year || "—"}</span>
                 <span>
                   <span className="label block text-dim">{a.tag}</span>
                   <span className="mt-2 block font-display text-[clamp(1.5rem,2.6vw,2.3rem)] leading-tight tracking-[-0.01em] transition-colors duration-300 group-hover:text-orange">

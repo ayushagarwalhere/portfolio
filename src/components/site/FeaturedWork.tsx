@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { featured, slug } from "@/src/data/content";
@@ -29,6 +28,21 @@ function scramble(el: HTMLElement) {
 
 export default function FeaturedWork() {
   const root = useRef<HTMLElement>(null);
+
+  // clips play only while on screen, and never under reduced motion (poster stays)
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const vids = root.current!.querySelectorAll("video");
+    const io = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }),
+    );
+    vids.forEach((v) => io.observe(v));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -161,13 +175,16 @@ export default function FeaturedWork() {
                 </span>
               </div>
               <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:flex-1">
-                <Image
-                  src={p.image}
-                  alt={`${p.title} homepage`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 58vw"
-                  className="fw-shot scale-[1.14] object-cover object-top transition-[filter] duration-700 md:grayscale md:group-hover:grayscale-0"
-                  priority={i === 0}
+                {/* looping muted clip of the live site, plays like a GIF; poster shows until it loads */}
+                <video
+                  src={p.video}
+                  poster={p.image}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={`${p.title} site, scrolling preview`}
+                  className="fw-shot absolute inset-0 h-full w-full scale-[1.14] object-cover object-top"
                 />
               </div>
               <div className="border-t border-line px-4 py-2.5 font-mono text-[11px] text-muted" aria-hidden>

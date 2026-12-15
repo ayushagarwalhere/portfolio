@@ -1,5 +1,5 @@
 export const RESUME_LINK =
-  "https://drive.google.com/file/d/1CzL5WySaT6ejFVQ3YNIsSqnYe4XV4OrE/view?usp=drivesdk";
+  "https://drive.google.com/file/d/1mJb7v_5Fed_ckK96_jho_E-Yy5XhVjL7/view?usp=sharing";
 
 export type Featured = {
   title: string;
@@ -10,6 +10,7 @@ export type Featured = {
   live: string;
   code: string;
   image: string;
+  video: string;
   year: string;
 };
 
@@ -18,12 +19,13 @@ export const featured: Featured[] = [
     title: "Arcade",
     kicker: "Security workbench for AI-written code",
     description:
-      "Coding agents ship fast and leave holes. Arcade scans a repo, maps its attack surface, shows the evidence behind every finding, then applies the fix and re-checks it before anything gets pushed.",
-    proof: ["14 static rules", "CLI + MCP server", "SARIF for CI", "iOS / Android companion"],
-    stack: ["Next.js", "TypeScript", "Python", "MCP"],
+      "Coding agents ship fast and leave holes. Arcade scans a repo, maps its attack surface and shows the evidence for every finding. Fixes are previewed, approved, applied on an isolated branch and committed only if the re-check and the project's tests pass.",
+    proof: ["14-rule scanner, SARIF out", "11 MCP tools for agents", "Network-off Docker sandbox", "CodeBERT FP filter, 0.78 AUC"],
+    stack: ["TypeScript", "Electron", "Hono on AWS Lambda", "MCP", "PyTorch"],
     live: "https://arcade-lemon-six.vercel.app/",
     code: "https://github.com/ayushagarwalhere/arcade",
     image: "/project-images/arcade.png",
+    video: "/project-videos/arcade.mp4",
     year: "2026",
   },
   {
@@ -36,6 +38,7 @@ export const featured: Featured[] = [
     live: "https://atmos-rose-seven.vercel.app/",
     code: "https://github.com/ayushagarwalhere/atmos",
     image: "/project-images/atmos.png",
+    video: "/project-videos/atmos.mp4",
     year: "2026",
   },
   {
@@ -48,6 +51,7 @@ export const featured: Featured[] = [
     live: "https://companybrain-pi.vercel.app/",
     code: "https://github.com/ayushagarwalhere/company_brain",
     image: "/project-images/company-brain.png",
+    video: "/project-videos/company-brain.mp4",
     year: "2026",
   },
 ];
@@ -62,10 +66,18 @@ export type ArchiveItem = {
 
 export const archive: ArchiveItem[] = [
   {
+    title: "Headcount",
+    tag: "Hackathon · Flagsmith CI",
+    description:
+      "A unit test for production experiments: boots a throwaway Flagsmith on every PR and fails it when an experiment stops counting users. Caught 13 of 13 planted faults; the baseline caught 0.",
+    link: "https://ayushagarwalhere.github.io/headcount/",
+    image: "/project-images/headcount.png",
+  },
+  {
     title: "PRODYOGIKI'26",
     tag: "Fest platform · 2K+ users",
     description:
-      "Registration, team creation and invite-code joining for the NITH tech fest. Dockerised on college servers and held 2K+ users.",
+      "Official registration platform for the NITH tech fest (Next.js, Express, Prisma, Redis, Docker): email verification, password recovery, teams and Redis rate limiting for 2,000+ participants.",
     link: "https://prody.nith.ac.in",
     image: "/project-images/prodyogiki.png",
   },
@@ -73,7 +85,7 @@ export const archive: ArchiveItem[] = [
     title: "Abhedya 5.0",
     tag: "Cryptic hunt · 500+ live",
     description:
-      "Online cryptic hunt with real-time answer checks, dynamic scoring and a live leaderboard for 500+ simultaneous players.",
+      "Go backend (Gin, PostgreSQL, GORM, Redis) with a handler-service-repository design, OTP recovery and live leaderboards for 500+ concurrent players.",
     link: "https://github.com/ayushagarwalhere/abhedya_2026",
     image: "/project-images/abhedya.png",
   },
@@ -122,9 +134,9 @@ export const skills = [
       ["TypeScript", icon("typescript/typescript-original.svg")],
       ["Python", icon("python/python-original.svg")],
       ["Java", icon("java/java-original.svg")],
-      ["C", icon("c/c-original.svg")],
       ["C++", icon("cplusplus/cplusplus-original.svg")],
       ["Go", icon("go/go-original.svg")],
+      ["C", icon("c/c-original.svg")],
       ["Solidity", icon("solidity/solidity-original.svg")],
     ],
   },
@@ -146,6 +158,7 @@ export const skills = [
     items: [
       ["Node.js", icon("nodejs/nodejs-original.svg")],
       ["Express", icon("express/express-original.svg")],
+      ["Django", icon("django/django-plain.svg")],
       ["Gin", icon("go/go-original.svg")],
       ["FastAPI", icon("fastapi/fastapi-original.svg")],
     ],
@@ -158,6 +171,17 @@ export const skills = [
       ["Next.js", icon("nextjs/nextjs-original.svg")],
       ["Vue", icon("vuejs/vuejs-original.svg")],
       ["Tailwind CSS", icon("tailwindcss/tailwindcss-original.svg")],
+      ["Electron", icon("electron/electron-original.svg")],
+    ],
+  },
+  {
+    id: "ai",
+    label: "AI / ML",
+    items: [
+      ["PyTorch", icon("pytorch/pytorch-original.svg")],
+      ["Scikit-learn", icon("scikitlearn/scikitlearn-original.svg")],
+      ["NumPy", icon("numpy/numpy-original.svg")],
+      ["Pandas", icon("pandas/pandas-original.svg")],
     ],
   },
   {
@@ -175,6 +199,8 @@ export const skills = [
     id: "tools",
     label: "Tools",
     items: [
+      ["GitHub Actions", icon("githubactions/githubactions-original.svg")],
+      ["Playwright", icon("playwright/playwright-original.svg")],
       ["Postman", icon("postman/postman-original.svg")],
       ["VS Code", icon("vscode/vscode-original.svg")],
       ["Figma", icon("figma/figma-original.svg")],
@@ -184,13 +210,60 @@ export const skills = [
   },
 ] as const;
 
-export const achievements = [
+export type Achievement = {
+  tag: string;
+  title: string;
+  desc: string;
+  year: string;
+  badge: string;
+  link?: string;
+};
+
+export const achievements: Achievement[] = [
   {
     tag: "Cybersecurity",
-    title: "First place, Capture The Flag",
-    desc: "Won a competitive CTF by solving cryptography, web exploitation and reverse-engineering challenges against the clock.",
-    year: "2024",
+    title: "1st in Cryptex CTF, every year",
+    desc: "First position across all years in Cryptex, the Capture The Flag competition at NIT Hamirpur.",
+    year: "2024–26",
     badge: "Gold",
+  },
+  {
+    tag: "Open source",
+    title: "Merged fix in GreedyBear (The Honeynet Project)",
+    desc: "Found and fixed a Django admin crash: CowrieSession.__str__ called hex() on the None key of an unsaved object (PR #1141).",
+    year: "2026",
+    badge: "Merged",
+    link: "https://github.com/GreedyBear-Project/GreedyBear/pull/1141",
+  },
+  {
+    tag: "Open source",
+    title: "Root-caused a Kubeflow Pipelines bug",
+    desc: "Traced the blank DAG MiniMap to React Flow node measurements never being applied, so nodesInitialized stayed false (issue #14233).",
+    year: "2026",
+    badge: "Issue",
+    link: "https://github.com/kubeflow/pipelines/issues/14233",
+  },
+  {
+    tag: "Product",
+    title: "Top 10 of 15,000+, Matiks PM competition",
+    desc: "Ranked in the top 10 in a product management competition by Matiks.",
+    year: "",
+    badge: "Top 10",
+  },
+  {
+    tag: "Leadership",
+    title: "Coordinator, ISTE-NITH",
+    desc: "Lead organiser for large technical events including Prodyogiki, Hult Prize and Hacktoberfest; coordinate institute-level competitions and initiatives.",
+    year: "2025–now",
+    badge: "Lead",
+    link: "https://iste.nith.ac.in",
+  },
+  {
+    tag: "Certifications",
+    title: "Anthropic, McKinsey, Kaggle",
+    desc: "Anthropic: Introduction to MCP and Building Effective Human-Agent Teams (Dec 2026) · McKinsey Forward Learning Program (Oct 2026) · Kaggle Intermediate ML (Aug 2026).",
+    year: "2026",
+    badge: "Certified",
   },
   {
     tag: "DSA",
@@ -198,28 +271,6 @@ export const achievements = [
     desc: "Consistency badge; around 120 problems solved across all difficulties.",
     year: "2024",
     badge: "Verified",
-  },
-  {
-    tag: "Academic",
-    title: "Top 5% of class, NIT Hamirpur",
-    desc: "Among the top 5% of the Computer Science batch with a CGPA of 8.8.",
-    year: "2023",
-    badge: "Honour",
-  },
-  {
-    tag: "Certification",
-    title: "Angela Yu Full-Stack Web Dev",
-    desc: "The course where it started; it set my fundamentals for building on the web.",
-    year: "2023",
-    badge: "Certified",
-  },
-  {
-    tag: "Production",
-    title: "Shipped PRODYOGIKI'26",
-    desc: "Deployed the tech-fest registration site on college servers with Docker for stable releases during the event.",
-    year: "2023",
-    badge: "Live",
-    link: "https://prody.nith.ac.in",
   },
 ];
 

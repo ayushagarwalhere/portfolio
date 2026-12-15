@@ -7,6 +7,7 @@ import Skills from "@/src/components/site/Skills";
 import Wins from "@/src/components/site/Wins";
 import About from "@/src/components/site/About";
 import Reveals from "@/src/components/site/Reveals";
+import ScrollFX from "@/src/components/site/ScrollFX";
 
 export default function Page() {
   return (
@@ -28,6 +29,7 @@ export default function Page() {
       </main>
       <About />
       <Reveals />
+      <ScrollFX />
     </>
   );
 }

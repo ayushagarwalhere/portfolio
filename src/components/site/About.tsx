@@ -21,10 +21,10 @@ export default function About() {
             </span>
           </h2>
           <p className="fade mt-8 max-w-xl leading-relaxed text-muted" style={{ "--d": "0.3s" } as React.CSSProperties}>
-            Sophomore in Computer Science at NIT Hamirpur and open-source contributor. I like the
-            intersection of elegance and function, where the best interfaces feel inevitable, and
-            I like shipping: event platforms for thousands of students, and tools for security,
-            air quality and team knowledge.
+            Mechanical Engineering student at NIT Hamirpur with no formal CS background. I learned
+            software engineering by building and shipping real systems and learning from what
+            broke, and I&apos;m going deeper on system design, distributed systems and backend
+            architecture. Open-source contributor and coordinator at ISTE-NITH.
           </p>
           <p className="fade mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink">
             <span className="live-dot h-1.5 w-1.5 rounded-full bg-orange" />

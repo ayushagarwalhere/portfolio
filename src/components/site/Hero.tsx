@@ -8,7 +8,7 @@ export default function Hero() {
   const ticker = skills.flatMap((c) => c.items.map(([n]) => n));
 
   return (
-    <section id="top" aria-label="Intro" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-16">
+    <section id="top" data-hero aria-label="Intro" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-16">
       <div className="absolute inset-0 hidden md:block">
         <MagneticGrid />
       </div>
@@ -22,7 +22,7 @@ export default function Hero() {
           <p className="label max-w-[16rem] leading-relaxed">
             Full-stack developer
             <br />
-            CS @ NIT Hamirpur, India
+            B.Tech Mechanical · NIT Hamirpur
           </p>
           <div className="flex flex-col gap-1.5 sm:items-end">
             <p className="label flex items-center gap-2 text-ink">
@@ -35,14 +35,15 @@ export default function Hero() {
 
         <h1 className="relative isolate mt-10 font-display leading-[0.82] tracking-[-0.035em] text-ink">
           <span className="sr-only">Ayush Agarwal</span>
-          <span aria-hidden className="reveal-line text-[clamp(4.6rem,19vw,19rem)]">
+          <span aria-hidden data-hero-a className="reveal-line text-[clamp(4.6rem,19vw,19rem)]">
             <span style={d(0.05)}>Ayush</span>
           </span>
-          <span aria-hidden className="reveal-line text-right text-[clamp(4.6rem,19vw,19rem)] italic text-orange">
+          <span aria-hidden data-hero-b className="reveal-line text-right text-[clamp(4.6rem,19vw,19rem)] italic text-orange">
             <span style={d(0.18)}>Agarwal</span>
           </span>
           {/* portrait fills the gap right of "Ayush"; only its cut-off bottom hides behind "Agarwal" */}
           <img
+            data-hero-portrait
             src="/images/img1.png"
             alt=""
             width={186}
@@ -73,7 +74,7 @@ export default function Hero() {
       </div>
 
       <div className="relative border-y border-line bg-bg py-3" aria-hidden>
-        <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-10 whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em] text-muted">
+        <div data-marquee className="flex w-max animate-[marquee_40s_linear_infinite] gap-10 whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em] text-muted">
           {[...ticker, ...ticker].map((t, i) => (
             <span key={i} className="flex items-center gap-10">
               {t}

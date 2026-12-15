@@ -36,7 +36,7 @@ export default function Archive() {
             <span>Earlier builds</span>
           </span>
         </h2>
-        <p className="label fade">Campus platforms, events, tools · 2023–2025</p>
+        <p className="label fade">Campus platforms, events, hackathons</p>
       </div>
 
       <ul onMouseLeave={() => setActive(null)} className="border-t border-line">
